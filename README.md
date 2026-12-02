@@ -45,6 +45,7 @@ dist/                         两个可安装的 .skill 包
 ## 验证
 
 ```bash
+swiftc skills/fppc/scripts/compose.swift -o /tmp/fppc-compose-test
 swift skills/fppc/tests/test_compose.swift /tmp/fppc-compose-test
 unzip -t dist/fairytale-pop-poster.skill
 unzip -t dist/fppc.skill

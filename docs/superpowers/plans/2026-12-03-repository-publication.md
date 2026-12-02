@@ -201,6 +201,7 @@ Expected: both archives report no errors, package comparisons exit 0, and JSON/Y
 
 ```bash
 cd /Users/xingxiaoli/Code/fairytale-pop-skills
+swiftc skills/fppc/scripts/compose.swift -o /tmp/fppc-compose-repository-check
 swift skills/fppc/tests/test_compose.swift /tmp/fppc-compose-repository-check
 ```
 
@@ -270,6 +271,7 @@ test "$(git rev-parse HEAD)" = "$(git -C /Users/xingxiaoli/Code/fairytale-pop-sk
 cmp commands/fpp.md /Users/xingxiaoli/.agents/skills/fpp.md
 unzip -t dist/fairytale-pop-poster.skill
 unzip -t dist/fppc.skill
+swiftc skills/fppc/scripts/compose.swift -o /tmp/fppc-compose-remote-check
 swift skills/fppc/tests/test_compose.swift /tmp/fppc-compose-remote-check
 ```
 
