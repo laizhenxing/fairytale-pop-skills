@@ -12,6 +12,6 @@ python3 -c 'import json, os, sys; root = os.path.abspath(sys.argv[1]); names = s
 
 实际生成时创建 `~/Pictures/fppc-batch-YYYYMMDD-HHMMSS/`，若存在则追加 `-2`、`-3`。中间插画保存到该目录的 `illustrations/`，命名为 `<原文件主名>-fpp.png`。最终合成图保存在批次根目录，左右为 `<原文件主名>-fppc-horizontal.png`，上下为 `<原文件主名>-fppc-vertical.png`。同名输出追加序号，禁止覆盖。
 
-对每张图片：调用 poster 生成并验证中间图；复用现有 compose.swift；读回检查合成图。单张失败记录原因并继续，中间图保留但不作为成品交付。
+对每张图片：调用 poster 生成并验证中间图；优先运行本技能的 scripts/compose.py；仅在 macOS 明确选择 Swift 备用实现；读回检查合成图。单张失败记录原因并继续，中间图保留但不作为成品交付。
 
 最终报告总数、成功数、失败数、批次目录、合成图路径和失败原因，不额外交付中间插画。
