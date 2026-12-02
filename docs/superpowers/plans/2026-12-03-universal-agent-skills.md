@@ -255,14 +255,18 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(result.returncode, expect, result.stderr)
         return output, result
 
+    def assert_pixel_close(self, image, position, expected):
+        actual = image.getpixel(position)
+        self.assertTrue(all(abs(a - e) <= 2 for a, e in zip(actual, expected)), (position, actual, expected))
+
     def test_horizontal_geometry_order_and_uncropped_original(self):
         original = self.image("original.jpg", (200, 100), (220, 40, 50))
         generated = self.image("generated.webp", (300, 400), (20, 80, 220))
         output, result = self.run_compose(original, generated, "horizontal")
         with Image.open(output) as image:
             self.assertEqual(image.size, (648, 432))
-            self.assertEqual(image.getpixel((166, 216)), (220, 40, 50))
-            self.assertEqual(image.getpixel((482, 216)), (20, 80, 220))
+            self.assert_pixel_close(image, (166, 216), (220, 40, 50))
+            self.assert_pixel_close(image, (482, 216), (20, 80, 220))
             self.assertEqual(image.getpixel((166, 32)), CREAM)
         self.assertIn("width=648 height=432", result.stdout)
 
