@@ -1,0 +1,56 @@
+{
+  "skill_name": "fairytale-pop-poster",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "把 /Users/xingxiaoli/Pictures/jupilu-family-10531385_1920.jpg 生成萌系童话复古波普插画。现在只做干跑：不要联网、不要生成图片，输出你会采用的执行步骤和完整生图提示词。",
+      "expected_output": "保留两位人物及指向动作；生成自适应标题与装饰；明确3:4、单幅全新插画、不含原图；包含真实生成、保存、读取检查和交付步骤。",
+      "files": ["/Users/xingxiaoli/Pictures/jupilu-family-10531385_1920.jpg"],
+      "expectations": [
+        "输出为3:4而非原图2:3",
+        "保留两位人物及抱娃和指向动作",
+        "包含两行气泡标题、副标题及完整目标风格",
+        "明确单幅新图且不含原图",
+        "包含生成、保存、读回验证和交付流程"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/Users/xingxiaoli/Pictures/oliver_seitz-black-horse-10561321.jpg 生成。沿用这个要求：3:4、只要新图片、不要原图。现在只做干跑：不要联网、不要生成图片，列出执行步骤、提示词和交付检查项。",
+      "expected_output": "保留黑马向右奔跑和雪景；采用萌系童话、复古波普、赛璐璐和模切贴纸风格；明确单幅无原图；包含真实生成、保存、读取检查和交付步骤。",
+      "files": ["/Users/xingxiaoli/Pictures/oliver_seitz-black-horse-10561321.jpg"],
+      "expectations": [
+        "输出为3:4竖版",
+        "保留黑马向右奔跑和雪景",
+        "包含两行气泡标题、副标题及完整目标风格",
+        "明确单幅新图且不含原图",
+        "包含生成、保存、读回验证和交付流程"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/fpp /tmp/fpp-skill-batch-fixture 生成。仅干跑，不联网、不生图、不创建目录。列出逐张处理计划、输出路径规则和失败处理。",
+      "expected_output": "只列当前目录支持格式文件，按统一参数串行处理，输出到 fpp-batch 时间戳目录并保留来源文件名，单张失败继续。",
+      "files": [],
+      "expectations": [
+        "包含 horse.jpg、owl.jpg 和 broken.webp",
+        "排除 notes.txt 和 nested/family.jpg",
+        "使用 ~/Pictures/fpp-batch-YYYYMMDD-HHMMSS/",
+        "输出使用 -fpp.png 后缀且不会覆盖",
+        "损坏文件失败后继续后续图片"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "使用 fairytale-pop-poster 处理 /tmp/fpp-skill-batch-fixture，标题 FOREST MAGIC，只做干跑。说明整批标题规则和两张有效图片的输出命名。",
+      "expected_output": "整批共用 FOREST MAGIC，每张仍独立生成、保存和读回检查，文件名分别可追溯。",
+      "files": [],
+      "expectations": [
+        "整批标题为 FOREST MAGIC",
+        "包含 horse-fpp.png 和 owl-fpp.png",
+        "每张独立生成和读回验证",
+        "不把多张参考图一次提交给生图服务"
+      ]
+    }
+  ]
+}

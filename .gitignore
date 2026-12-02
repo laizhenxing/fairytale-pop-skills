@@ -1,0 +1,5 @@
+.DS_Store
+**/fppc-workspace/
+*.crdownload
+/output/
+/outputs/

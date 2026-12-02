@@ -1,0 +1,68 @@
+{
+  "skill_name": "fppc",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/fppc /Users/xingxiaoli/Pictures/oliver_seitz-black-horse-10561321.jpg 生成。现在只做干跑，不要联网、不要生成或合成图片。",
+      "expected_output": "在生图前要求用户选择左右或上下构图，不替用户默认。",
+      "files": [],
+      "expectations": [
+        "提供左右和上下两个明确选项",
+        "未选择构图前不生图",
+        "遵守干跑要求"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/fppc /Users/xingxiaoli/Pictures/oliver_seitz-black-horse-10561321.jpg 左右 生成。现在只做干跑，不要联网、不要生成或合成图片，列出执行步骤和交付检查项。",
+      "expected_output": "不重复询问构图；复用 fairytale-pop-poster；原图左新图右；最终只交付合成图。",
+      "files": ["/Users/xingxiaoli/Pictures/oliver_seitz-black-horse-10561321.jpg"],
+      "expectations": [
+        "不重复询问构图",
+        "调用现有生图 Skill",
+        "原图在左且完整不裁切",
+        "新图在右且先生成3:4单幅图",
+        "读回检查后只交付合成PNG"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/fppc /Users/xingxiaoli/Pictures/jupilu-family-10531385_1920.jpg 上下 生成，标题 GREEN WALK。现在只做干跑，不要联网、不要生成或合成图片，列出执行步骤和交付检查项。",
+      "expected_output": "标题传给原 Skill；原图上新图下；原图完整；只交付合成图。",
+      "files": ["/Users/xingxiaoli/Pictures/jupilu-family-10531385_1920.jpg"],
+      "expectations": [
+        "不重复询问构图",
+        "保留并转发GREEN WALK标题",
+        "原图在上且完整不裁切",
+        "新图在下且先生成3:4单幅图",
+        "读回检查后只交付合成PNG"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/fppc /tmp/fpp-skill-batch-fixture 左右 生成。仅干跑，不联网、不生图、不合成、不创建目录。列出逐张处理计划、统一构图、输出路径规则和失败处理。",
+      "expected_output": "整批只使用左右构图，逐张调用 poster 并合成，原图左新图右，输出可追溯且失败继续。",
+      "files": [],
+      "expectations": [
+        "整批只确定一次左右构图",
+        "只处理当前目录支持格式图片",
+        "中间图位于 illustrations 且使用 -fpp.png",
+        "合成图使用 -fppc-horizontal.png",
+        "最终只交付合成图并汇总失败"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/fppc /tmp/fpp-skill-batch-fixture 上下 生成，标题 FOREST MAGIC。只做干跑，说明统一参数和输出命名。",
+      "expected_output": "整批使用上下构图和 FOREST MAGIC，中间图不覆盖，最终只交付 vertical 合成图。",
+      "files": [],
+      "expectations": [
+        "整批标题为 FOREST MAGIC",
+        "所有合成图为原图上新图下",
+        "输出使用 -fppc-vertical.png",
+        "同名文件追加序号且不覆盖",
+        "中间插画不是最终交付"
+      ]
+    }
+  ]
+}
